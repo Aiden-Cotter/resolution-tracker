@@ -91,7 +91,24 @@ def freeze_streaks(checkins, resolution, today):
 # -------- Level 4 --------
 # (longest, current) streak of weeks in a row that met the goal.
 def weekly_streaks(checkins, resolution, per_week, today):
-    return None
+    dates = []
+    for checkin in checkins:
+        if checkin[0] not in dates and checkin[1] == resolution:
+            dates.append(checkin[0])
+    count = 0
+    bigCount = 0
+    i = 0
+    numList = []
+    while True:
+        i += 1
+        for dateThing in dates:
+            if date.fromisoformat(dateThing).isoformat()[7] == (date.fromisoformat(TODAY)-timedelta(weeks=i)).isoformat()[7] and date.fromisoformat(dates[i]).month == (date.fromisoformat(TODAY)-timedelta(weeks=i)).month and date.fromisoformat(dates[i]).year == (date.fromisoformat(TODAY)-timedelta(weeks=i)).year:
+                count += 1
+        if count >= per_week:
+            bigCount += 1
+        else:
+            break
+    return bigCount
 
 
 # -------- Level 5 --------
@@ -106,5 +123,5 @@ def report(lines, goals, today):
 
 
 if __name__ == "__main__":
-    print(freeze_streaks(CHECKINS, "gym", TODAY))
+    print(weekly_streaks(CHECKINS, "gym", 3, TODAY))
     # Try your functions here.
