@@ -95,20 +95,36 @@ def weekly_streaks(checkins, resolution, per_week, today):
     for checkin in checkins:
         if checkin[0] not in dates and checkin[1] == resolution:
             dates.append(checkin[0])
-    count = 0
+    biggerCount = 0
     bigCount = 0
     i = 0
     numList = []
     while True:
-        i += 1
+        count = 0
         for dateThing in dates:
-            if date.fromisoformat(dateThing).isoformat()[7] == (date.fromisoformat(TODAY)-timedelta(weeks=i)).isoformat()[7] and date.fromisoformat(dates[i]).month == (date.fromisoformat(TODAY)-timedelta(weeks=i)).month and date.fromisoformat(dates[i]).year == (date.fromisoformat(TODAY)-timedelta(weeks=i)).year:
+            if date.fromisoformat(dateThing).isocalendar()[1] == (date.fromisoformat(today)-timedelta(weeks=i)).isocalendar()[1] and date.fromisoformat(dateThing).month == (date.fromisoformat(today)-timedelta(weeks=i)).month and date.fromisoformat(dateThing).year == (date.fromisoformat(today)-timedelta(weeks=i)).year:
                 count += 1
         if count >= per_week:
             bigCount += 1
         else:
             break
-    return bigCount
+        i += 1
+    for datey in dates:
+        i = 0
+        numList.append(biggerCount)
+        biggerCount = 0
+        while True:
+            count = 0
+            for dateThing in dates:
+                if date.fromisoformat(dateThing).isocalendar()[1] == (date.fromisoformat(datey)-timedelta(weeks=i)).isocalendar()[1] and date.fromisoformat(dateThing).month == (date.fromisoformat(datey)-timedelta(weeks=i)).month and date.fromisoformat(dateThing).year == (date.fromisoformat(datey)-timedelta(weeks=i)).year:
+                    count += 1
+            if count >= per_week:
+                biggerCount += 1
+            else:
+                break
+            i += 1
+    biggerCount = max(numList)
+    return (biggerCount, bigCount)
 
 
 # -------- Level 5 --------
@@ -123,5 +139,5 @@ def report(lines, goals, today):
 
 
 if __name__ == "__main__":
-    print(weekly_streaks(CHECKINS, "gym", 3, TODAY))
+    print(weekly_streaks(CHECKINS, "read", 5, TODAY))
     # Try your functions here.
