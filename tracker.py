@@ -2,7 +2,6 @@ from datetime import date, timedelta
 
 from data import CHECKINS, GOALS, RAW_LOG, TODAY
 
-
 # -------- Level 1 --------
 # How many different days have a check in for this resolution.
 def days_done(checkins, resolution):
@@ -130,7 +129,34 @@ def weekly_streaks(checkins, resolution, per_week, today):
 # -------- Level 5 --------
 # Turn the messy log into check ins. Returns (checkins, bad_lines).
 def clean_log(lines, goals, today):
-    return None
+    lineList = []
+    badLines = []
+    line = ""
+    for liney in lines:
+        lineList.append(line)
+        try:
+            line = liney
+            line = line.split(", ")
+            line[1] = line[1].lower().replace(" ","")
+            lineList[-1] = line
+            if line[0] == "undo":
+                count = lineList.index(line)
+                while count >= 0:
+                    count -= 1
+                    if lineList[count][1] == line[1]:
+                        lineList.pop(count)
+                        break
+                lineList.remove(line)
+            else:
+                try:
+                    line[0] = str(date.fromisoformat(line[0]))
+                except:
+                    line[0] = str(date.strptime(line[0], "%m/%d/%Y"))
+                lineList[-1] = line
+        except:
+            lineList.pop(-1)
+            badLines.append(lines.index(liney))
+    return lineList, badLines
 
 
 # One row per resolution: (resolution, days, longest, current, unit).
@@ -139,5 +165,5 @@ def report(lines, goals, today):
 
 
 if __name__ == "__main__":
-    print(weekly_streaks(CHECKINS, "read", 5, TODAY))
+    print(clean_log(RAW_LOG, GOALS, TODAY))
     # Try your functions here.
