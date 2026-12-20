@@ -146,6 +146,8 @@ def clean_log(lines, goals, today):
                     if lineList[count][1] == line[1]:
                         lineList.pop(count)
                         break
+                if count == -1:
+                    badLines.append(lines.index(liney))
                 lineList.remove(line)
             else:
                 try:
@@ -161,9 +163,17 @@ def clean_log(lines, goals, today):
 
 # One row per resolution: (resolution, days, longest, current, unit).
 def report(lines, goals, today):
-    return None
+    goalsy = dict(sorted(goals.items()))
+    tempList = []
+    for goal in goalsy:
+        if goalsy[goal] == "daily":
+            tempList.append(f'Goal: "{goal}", Days done: {days_done(lines,goal)}, Longest streak: {freeze_streaks(lines,goal,today)[0]}, Current streak: {freeze_streaks(lines,goal,today)[1]}, Unit: "days"')
+        else:
+            tempList.append(f'Goal: "{goal}", Days done: {days_done(lines,goal)}, Longest streak: {weekly_streaks(lines,goal,goalsy[goal],today)[0]}, Current streak: {weekly_streaks(lines,goal,goalsy[goal],today)[1]}, Unit: "weeks"')
+    for item in tempList:
+        print(item)
 
 
 if __name__ == "__main__":
-    print(clean_log(RAW_LOG, GOALS, TODAY))
+    report(clean_log(RAW_LOG, GOALS, TODAY)[0], GOALS, TODAY)
     # Try your functions here.
