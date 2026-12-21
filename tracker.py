@@ -101,7 +101,7 @@ def weekly_streaks(checkins, resolution, per_week, today):
     while True:
         count = 0
         for dateThing in dates:
-            if date.fromisoformat(dateThing).isocalendar()[1] == (date.fromisoformat(today)-timedelta(weeks=i)).isocalendar()[1] and date.fromisoformat(dateThing).month == (date.fromisoformat(today)-timedelta(weeks=i)).month and date.fromisoformat(dateThing).year == (date.fromisoformat(today)-timedelta(weeks=i)).year:
+            if (date.fromisoformat(dateThing).isocalendar()[1] == (date.fromisoformat(today)-timedelta(weeks=i)).isocalendar()[1] and date.fromisoformat(dateThing).month == (date.fromisoformat(today)-timedelta(weeks=i)).month and date.fromisoformat(dateThing).year == (date.fromisoformat(today)-timedelta(weeks=i)).year) or (date.fromisoformat(dateThing).isocalendar()[1] == 1 and (date.fromisoformat(today)-timedelta(weeks=i)).isocalendar()[1] == 5 and date.fromisoformat(dateThing).month-1 == (date.fromisoformat(today)-timedelta(weeks=i)).month and date.fromisoformat(dateThing).year == (date.fromisoformat(today)-timedelta(weeks=i)).year) or (date.fromisoformat(dateThing).isocalendar()[1] == (date.fromisoformat(today)-timedelta(weeks=i)).isocalendar()[1] and date.fromisoformat(dateThing).month == 1 and (date.fromisoformat(today)-timedelta(weeks=i)).month == 12 and date.fromisoformat(dateThing).year-1 == (date.fromisoformat(today)-timedelta(weeks=i)).year):
                 count += 1
         if count >= per_week:
             bigCount += 1
@@ -115,7 +115,7 @@ def weekly_streaks(checkins, resolution, per_week, today):
         while True:
             count = 0
             for dateThing in dates:
-                if date.fromisoformat(dateThing).isocalendar()[1] == (date.fromisoformat(datey)-timedelta(weeks=i)).isocalendar()[1] and date.fromisoformat(dateThing).month == (date.fromisoformat(datey)-timedelta(weeks=i)).month and date.fromisoformat(dateThing).year == (date.fromisoformat(datey)-timedelta(weeks=i)).year:
+                if (date.fromisoformat(dateThing).isocalendar()[1] == (date.fromisoformat(datey)-timedelta(weeks=i)).isocalendar()[1] and date.fromisoformat(dateThing).month == (date.fromisoformat(datey)-timedelta(weeks=i)).month and date.fromisoformat(dateThing).year == (date.fromisoformat(datey)-timedelta(weeks=i)).year) or (date.fromisoformat(dateThing).isocalendar()[1] == 1 and (date.fromisoformat(datey)-timedelta(weeks=i)).isocalendar()[1] == 5 and date.fromisoformat(dateThing).month-1 == (date.fromisoformat(datey)-timedelta(weeks=i)).month and date.fromisoformat(dateThing).year == (date.fromisoformat(datey)-timedelta(weeks=i)).year) or (date.fromisoformat(dateThing).isocalendar()[1] == (date.fromisoformat(datey)-timedelta(weeks=i)).isocalendar()[1] and date.fromisoformat(dateThing).month == 1 and (date.fromisoformat(datey)-timedelta(weeks=i)).month == 12 and date.fromisoformat(dateThing).year-1 == (date.fromisoformat(datey)-timedelta(weeks=i)).year):
                     count += 1
             if count >= per_week:
                 biggerCount += 1
